@@ -54,13 +54,21 @@
   "modelSettings": {
     "claude-sonnet-5": {
       "effortLevel": "low"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": "auto"
     }
   },
   "autoCompactWindow": 250000,
   "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
   "theme": "auto",
   "editorMode": "normal",
   "autoCompactEnabled": true,
+  "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "autoMode": {
     "allow": [
@@ -103,5 +111,5 @@
       "**Trusted repo** qualifier: routine actions (console commands, migrations, tests, cs-fix, phpstan, phpunit) under this repo's `just` targets are expected day-to-day usage"
     ]
   },
-  "inputNeededNotifEnabled": true
+  "voiceEnabled": true
 }

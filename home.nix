@@ -29,7 +29,7 @@ in {
   };
 
   # 1Password reste sous pacman : op doit être setgid pour joindre l'application, ce que le store Nix ne permet pas.
-  home.packages = with pkgs; [ age chezmoi rtk just gh stripe-cli scaleway-cli jq fd ripgrep bat eza fzf btop lazygit intelephense slack claude-code herdr nh openspec (callPackage ./pkgs/linear-cli.nix { }) pinchtab whisrs jetbrains-mono ];
+  home.packages = with pkgs; [ age chezmoi rtk just gh stripe-cli scaleway-cli jq fd ripgrep bat eza fzf btop lazygit intelephense slack claude-code herdr herdr-desktop nh openspec (callPackage ./pkgs/linear-cli.nix { }) pinchtab whisrs jetbrains-mono ];
   # whisrs ne lit ses clés que dans l'environnement. Elles sortent de 1Password une fois par session,
   # vers un fichier 0600 en /run/user (tmpfs) : redémarrer whisrs ne redemande plus d'autorisation.
   systemd.user.services.whisrs-secrets = {

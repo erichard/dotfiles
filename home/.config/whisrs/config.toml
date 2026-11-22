@@ -5,5 +5,5 @@ remove_filler_words = true
 audio_feedback = false
 
 [asr-sidecar]
-url = "https://api.scaleway.ai/v1/audio/transcriptions"
+url = "https://api.scaleway.ai/f97a171e-5e0a-4188-80e0-b663374a53f6/v1/audio/transcriptions"
 model = "whisper-large-v3"
