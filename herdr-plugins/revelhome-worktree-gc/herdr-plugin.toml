@@ -1,0 +1,19 @@
+# Démonte la stack Docker d'un worktree Revel'Home retiré depuis herdr.
+# Le hook WorktreeRemove de Claude Code ne voit pas ce chemin ; worktree-gc réconcilie par l'état,
+# donc il ne fait rien tant que le worktree existe (workspace fermé sans retrait).
+# Installation, une fois par poste : herdr plugin link ~/repositories/dotfiles/herdr-plugins/revelhome-worktree-gc
+
+id = "revelhome.worktree-gc"
+name = "Revel'Home worktree GC"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Lance bin/worktree-gc.sh du checkout principal quand un worktree ou un workspace disparaît."
+platforms = ["linux"]
+
+[[events]]
+on = "worktree.removed"
+command = ["flock", "/tmp/revelhome-worktree-gc.lock", "sh", "-c", "cd \"$HOME/repositories/revelhome\" && exec bin/worktree-gc.sh"]
+
+[[events]]
+on = "workspace.closed"
+command = ["flock", "/tmp/revelhome-worktree-gc.lock", "sh", "-c", "cd \"$HOME/repositories/revelhome\" && exec bin/worktree-gc.sh"]
